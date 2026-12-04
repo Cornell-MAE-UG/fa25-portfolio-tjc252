@@ -6,7 +6,7 @@ image: /assets/images/wrench_final_cad.png
 permalink: /projects/2026-Torque-Wrench/
 ---
 
-<div style="background-color:#f7f8fa; border-left:4px solid #3a3f58; padding:14px 18px; border-radius:4px; margin:1.5em 0; font-size:0.97em; line-height:1.7;">For my MAE 3270 final design project, I designed a non-ratcheting, 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. I selected the material in Granta, sized the handle with a MATLAB optimization script, modeled it in SOLIDWORKS and verified it with FEA in ANSYS Mechanical. [Collaborators: name(s), or individual work]</div>
+<div style="background-color:#f7f8fa; border-left:4px solid #3a3f58; padding:14px 18px; border-radius:4px; margin:1.5em 0; font-size:0.97em; line-height:1.7;">For my MAE 3270 final design project, I designed a non-ratcheting, 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. I selected the material in Granta, sized the handle with a MATLAB optimization script, modeled it in SOLIDWORKS and verified it with FEA in ANSYS Mechanical.</div>
 
 <div style="text-align:center; margin:1.5em 0;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_final_cad.png" alt="Final torque wrench CAD" style="max-width:70%; height:auto;"><p style="margin-top:6px; font-size:0.9em;"><em>Final torque wrench design</em></p></div>
 
