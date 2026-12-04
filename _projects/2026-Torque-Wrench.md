@@ -16,12 +16,13 @@ permalink: /projects/2026-Torque-Wrench/
 
 A beam-type torque wrench measures torque through the bending of its handle, so the more the handle deflects at the rated torque, the more sensitive and readable the wrench is. The goal was to maximize the load-point deflection at 600 in-lbf while meeting the following requirements:
 
-| Requirement | Target |
-|---|---|
-| Load-point deflection at 600 in-lbf | ≥ 1.0 in |
-| Static safety factor (yield, ductile material) | ≥ 2 |
-| Crack growth safety factor (0.04 in edge crack) | ≥ 2 |
-| Fatigue safety factor (±600 in-lbf, 10⁵ cycles) | ≥ 1.5 |
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Requirement</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Target</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Load-point deflection at 600 in-lbf</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">≥ 1.0 in</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Static safety factor (yield, ductile material)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">≥ 2</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Crack growth safety factor (0.04 in edge crack)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">≥ 2</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fatigue safety factor (±600 in-lbf, 10⁵ cycles)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">≥ 1.5</td></tr>
+</table></div>
 
 I also considered cost, machinability, weight, recyclability and corrosion resistance. I treated the handle as a cantilever clamped at the drive with a tip load $P = T/L$. Combining the deflection and bending stress equations eliminates the thickness $b$ and gives:
 
@@ -39,72 +40,68 @@ The provided baseline is an M42 tool steel handle with $L = 16$ in, $h = 0.45$ i
 
 $$P=\frac{T}{L} \qquad I=\frac{bh^{3}}{12} \qquad \delta=\frac{PL^{3}}{3EI} \qquad \sigma=\frac{Mc}{I} \qquad K_I=Y\sigma\sqrt{\pi a}$$
 
-<details markdown="1">
-<summary><strong>MATLAB script: baseline_wrench.m</strong> (click to expand)</summary>
-
-```matlab
-% MAE 3270 - Torque Wrench Design Project
-% Baseline design hand calculations
-% Trevor Crouse (tjc252)
+<details style="margin:1em 0; border:1px solid #d0d0d0; border-radius:4px; background:#fafafa; padding:8px 12px;">
+<summary style="cursor:pointer;"><strong>MATLAB script: baseline_wrench.m</strong> (click to expand)</summary>
+<pre style="background:#f5f5f5; border:1px solid #d0d0d0; border-radius:4px; padding:12px 14px; margin:8px 0 0 0; font-family:Consolas, 'Courier New', monospace; font-size:0.82em; line-height:1.45; overflow-x:auto; max-height:480px; overflow-y:auto; color:#000;"><span style="color:#228B22;">% MAE 3270 - Torque Wrench Design Project</span>
+<span style="color:#228B22;">% Baseline design hand calculations</span>
+<span style="color:#228B22;">% Trevor Crouse (tjc252)</span>
 
 clear; clc;
 
-%% Inputs: load, dimensions, and material properties
-name = 'M42 Steel';  % material name
-M = 600;             % max torque (in-lbf)
-L = 16;              % length from drive to load point (in)
-h = 0.45;            % width (in), bending happens in this direction
-b = 0.5;             % thickness (in)
-E = 32e6;            % Young's modulus (psi)
-su = 370e3;          % tensile strength (psi), using ultimate since M42 is brittle
-KIC = 15e3;          % fracture toughness (psi*sqrt(in))
-sfatigue = 150e3;    % fatigue strength at 1e5 cycles, R = -1 (psi)
-rho = 0.29;          % density (lb/in^3)
-cost = 6;            % $/lb
-recyclable = 'yes';                    % from Granta
-fresh_water_resistance = 'acceptable'; % from Granta
-machinability = 'average';             % from Granta
+<span style="color:#228B22;">%% Inputs: load, dimensions, and material properties</span>
+name = <span style="color:#A020F0;">'M42 Steel'</span>;  <span style="color:#228B22;">% material name</span>
+M = 600;             <span style="color:#228B22;">% max torque (in-lbf)</span>
+L = 16;              <span style="color:#228B22;">% length from drive to load point (in)</span>
+h = 0.45;            <span style="color:#228B22;">% width (in), bending happens in this direction</span>
+b = 0.5;             <span style="color:#228B22;">% thickness (in)</span>
+E = 32e6;            <span style="color:#228B22;">% Young's modulus (psi)</span>
+su = 370e3;          <span style="color:#228B22;">% tensile strength (psi), using ultimate since M42 is brittle</span>
+KIC = 15e3;          <span style="color:#228B22;">% fracture toughness (psi*sqrt(in))</span>
+sfatigue = 150e3;    <span style="color:#228B22;">% fatigue strength at 1e5 cycles, R = -1 (psi)</span>
+rho = 0.29;          <span style="color:#228B22;">% density (lb/in^3)</span>
+cost = 6;            <span style="color:#228B22;">% $/lb</span>
+recyclable = <span style="color:#A020F0;">'yes'</span>;                    <span style="color:#228B22;">% from Granta</span>
+fresh_water_resistance = <span style="color:#A020F0;">'acceptable'</span>; <span style="color:#228B22;">% from Granta</span>
+machinability = <span style="color:#A020F0;">'average'</span>;             <span style="color:#228B22;">% from Granta</span>
 
-a = 0.04;            % assumed crack depth (in)
-Y = 1.12;            % geometry factor for an edge crack
+a = 0.04;            <span style="color:#228B22;">% assumed crack depth (in)</span>
+Y = 1.12;            <span style="color:#228B22;">% geometry factor for an edge crack</span>
 
-%% Stress and deflection
-P = M/L;                  % load at the end of the handle (lbf)
-I = b*h^3/12;             % second moment of area (in^4)
-delta = P*L^3/(3*E*I);    % cantilever tip deflection (in)
-c = h/2;                  % distance to outer fiber (in)
-sigma = M*c/I;            % max bending stress at the drive (psi)
+<span style="color:#228B22;">%% Stress and deflection</span>
+P = M/L;                  <span style="color:#228B22;">% load at the end of the handle (lbf)</span>
+I = b*h^3/12;             <span style="color:#228B22;">% second moment of area (in^4)</span>
+delta = P*L^3/(3*E*I);    <span style="color:#228B22;">% cantilever tip deflection (in)</span>
+c = h/2;                  <span style="color:#228B22;">% distance to outer fiber (in)</span>
+sigma = M*c/I;            <span style="color:#228B22;">% max bending stress at the drive (psi)</span>
 
-%% Safety factors
+<span style="color:#228B22;">%% Safety factors</span>
 SF_strength = su/sigma;
-K = Y*sigma*sqrt(pi*a);   % stress intensity factor (psi*sqrt(in))
+K = Y*sigma*sqrt(pi*a);   <span style="color:#228B22;">% stress intensity factor (psi*sqrt(in))</span>
 SF_crack = KIC/K;
-SF_fatigue = sfatigue/sigma;  % fully reversed, so amplitude = max stress
+SF_fatigue = sfatigue/sigma;  <span style="color:#228B22;">% fully reversed, so amplitude = max stress</span>
 
-%% Weight and cost
-weight = rho*b*h*L;       % lb
-matcost = weight*cost;    % $
+<span style="color:#228B22;">%% Weight and cost</span>
+weight = rho*b*h*L;       <span style="color:#228B22;">% lb</span>
+matcost = weight*cost;    <span style="color:#228B22;">% $</span>
 
-%% Print results
-fprintf('Baseline design: %s\n\n', name);
-fprintf('Stress and deflection analysis\n');
-fprintf('  load point deflection = %.3f in\n', delta);
-fprintf('  max normal stress = %.2f ksi\n\n', sigma/1000);
-fprintf('Safety factor results\n');
-fprintf('  safety factor for strength = %.2f\n', SF_strength);
-fprintf('  safety factor for crack growth = %.2f\n', SF_crack);
-fprintf('  safety factor for fatigue = %.2f\n\n', SF_fatigue);
-fprintf('Environmental and economic factors\n');
-fprintf('  weight = %.2f lb\n', weight);
-fprintf('  material cost = $%.2f\n', matcost);
-fprintf('  recyclable: %s\n', recyclable);
-fprintf('  resistance to fresh water corrosion: %s\n', fresh_water_resistance);
-fprintf('  machinability rating: %s\n', machinability);
-```
+<span style="color:#228B22;">%% Print results</span>
+fprintf(<span style="color:#A020F0;">'Baseline design: %s\n\n'</span>, name);
+fprintf(<span style="color:#A020F0;">'Stress and deflection analysis\n'</span>);
+fprintf(<span style="color:#A020F0;">'  load point deflection = %.3f in\n'</span>, delta);
+fprintf(<span style="color:#A020F0;">'  max normal stress = %.2f ksi\n\n'</span>, sigma/1000);
+fprintf(<span style="color:#A020F0;">'Safety factor results\n'</span>);
+fprintf(<span style="color:#A020F0;">'  safety factor for strength = %.2f\n'</span>, SF_strength);
+fprintf(<span style="color:#A020F0;">'  safety factor for crack growth = %.2f\n'</span>, SF_crack);
+fprintf(<span style="color:#A020F0;">'  safety factor for fatigue = %.2f\n\n'</span>, SF_fatigue);
+fprintf(<span style="color:#A020F0;">'Environmental and economic factors\n'</span>);
+fprintf(<span style="color:#A020F0;">'  weight = %.2f lb\n'</span>, weight);
+fprintf(<span style="color:#A020F0;">'  material cost = $%.2f\n'</span>, matcost);
+fprintf(<span style="color:#A020F0;">'  recyclable: %s\n'</span>, recyclable);
+fprintf(<span style="color:#A020F0;">'  resistance to fresh water corrosion: %s\n'</span>, fresh_water_resistance);
+fprintf(<span style="color:#A020F0;">'  machinability rating: %s\n'</span>, machinability);</pre>
 </details>
 
-```text
-Baseline design: M42 Steel
+<pre style="background:#ffffff; border:1px solid #d0d0d0; border-left:4px solid #3a3f58; border-radius:4px; padding:12px 14px; margin:1em 0; font-family:Consolas, 'Courier New', monospace; font-size:0.85em; line-height:1.45; overflow-x:auto; color:#000;">Baseline design: M42 Steel
 
 Stress and deflection analysis
   load point deflection = 0.421 in
@@ -120,8 +117,7 @@ Environmental and economic factors
   material cost = $6.26
   recyclable: yes
   resistance to fresh water corrosion: acceptable
-  machinability rating: average
-```
+  machinability rating: average</pre>
 
 The script matches the handout exactly. The baseline fails two requirements: it only deflects 0.421 in, and its crack growth safety factor is 1.06 because M42 is a strong but brittle tool steel.
 
@@ -133,10 +129,11 @@ I imported the baseline model into ANSYS, fixed the upper 0.4 in of the drive an
 
 <div style="display:flex; gap:16px; flex-wrap:wrap; margin:1.5em 0;"><figure style="flex:1; min-width:220px; margin:0; text-align:center;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_baseline_stress_top.png" alt="Baseline normal stress, top view" style="width:100%; height:260px; object-fit:contain;"><figcaption style="margin-top:6px; font-size:0.9em;"><em>Baseline normal stress, top view</em></figcaption></figure><figure style="flex:1; min-width:220px; margin:0; text-align:center;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_baseline_stress_side.png" alt="Baseline normal stress, side view" style="width:100%; height:260px; object-fit:contain;"><figcaption style="margin-top:6px; font-size:0.9em;"><em>Baseline normal stress, side view</em></figcaption></figure></div>
 
-| Result | Hand calculation | FEM | Difference |
-|---|---|---|---|
-| Max normal stress (anywhere) | 35.56 ksi | 63.4 ksi tension / −69.6 ksi compression | +78% to +96% |
-| Load-point deflection | 0.421 in | 0.467 in | +11% |
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Result</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Hand calculation</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">FEM</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Difference</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Max normal stress (anywhere)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">35.56 ksi</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">63.4 ksi tension / −69.6 ksi compression</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">+78% to +96%</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Load-point deflection</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.421 in</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.467 in</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">+11%</td></tr>
+</table></div>
 
 ### Hand Calculations vs. FEM
 
@@ -161,55 +158,53 @@ Using the material I selected (Al 7349-T76511, see the next section), I wrote an
 - **Stress concentration:** I checked the stress where the beam starts and applied $K_t = 1.05$ for the blended transition, which the FEM later confirmed.
 - **Grip limit and margin:** I capped $b$ at 1.25 in so the handle is still comfortable to hold, and required each safety factor to be 5% above its target to cover the uncertainty in $K_t$.
 
-<details markdown="1">
-<summary><strong>MATLAB script: optimized_wrench.m</strong> (click to expand)</summary>
-
-```matlab
-% MAE 3270 - Torque Wrench Design Project
-% Optimized design: sizes the handle, then prints the final design
-% Trevor Crouse (tjc252)
-%
-% Checks every combination of width h (0.01 in steps) and thickness
-% b (0.05 in steps, practical stock sizes), keeps the designs that meet
-% all requirements with a design margin, and picks the one with the
-% largest load point deflection.
+<details style="margin:1em 0; border:1px solid #d0d0d0; border-radius:4px; background:#fafafa; padding:8px 12px;">
+<summary style="cursor:pointer;"><strong>MATLAB script: optimized_wrench.m</strong> (click to expand)</summary>
+<pre style="background:#f5f5f5; border:1px solid #d0d0d0; border-radius:4px; padding:12px 14px; margin:8px 0 0 0; font-family:Consolas, 'Courier New', monospace; font-size:0.82em; line-height:1.45; overflow-x:auto; max-height:480px; overflow-y:auto; color:#000;"><span style="color:#228B22;">% MAE 3270 - Torque Wrench Design Project</span>
+<span style="color:#228B22;">% Optimized design: sizes the handle, then prints the final design</span>
+<span style="color:#228B22;">% Trevor Crouse (tjc252)</span>
+<span style="color:#228B22;">%</span>
+<span style="color:#228B22;">% Checks every combination of width h (0.01 in steps) and thickness</span>
+<span style="color:#228B22;">% b (0.05 in steps, practical stock sizes), keeps the designs that meet</span>
+<span style="color:#228B22;">% all requirements with a design margin, and picks the one with the</span>
+<span style="color:#228B22;">% largest load point deflection.</span>
 
 clear; clc;
 
-%% Inputs: load and material properties
-name = 'Al 7349-T76511';
-M = 600;             % max torque (in-lbf)
-L = 16;              % length from drive center to load point (in)
-E = 10.3e6;          % Young's modulus (psi)
-sy = 84e3;           % yield strength (psi), ductile so yield is used
-KIC = 25.2e3;        % fracture toughness (psi*sqrt(in))
-sfatigue = 38e3;     % fatigue strength at 1e5 cycles, R = -1 (psi)
-rho = 0.103;         % density (lb/in^3)
-cost = 2.59;         % $/lb
+<span style="color:#228B22;">%% Inputs: load and material properties</span>
+name = <span style="color:#A020F0;">'Al 7349-T76511'</span>;
+M = 600;             <span style="color:#228B22;">% max torque (in-lbf)</span>
+L = 16;              <span style="color:#228B22;">% length from drive center to load point (in)</span>
+E = 10.3e6;          <span style="color:#228B22;">% Young's modulus (psi)</span>
+sy = 84e3;           <span style="color:#228B22;">% yield strength (psi), ductile so yield is used</span>
+KIC = 25.2e3;        <span style="color:#228B22;">% fracture toughness (psi*sqrt(in))</span>
+sfatigue = 38e3;     <span style="color:#228B22;">% fatigue strength at 1e5 cycles, R = -1 (psi)</span>
+rho = 0.103;         <span style="color:#228B22;">% density (lb/in^3)</span>
+cost = 2.59;         <span style="color:#228B22;">% $/lb</span>
 
-a = 0.04;            % assumed crack depth (in)
-Y = 1.12;            % geometry factor for an edge crack
+a = 0.04;            <span style="color:#228B22;">% assumed crack depth (in)</span>
+Y = 1.12;            <span style="color:#228B22;">% geometry factor for an edge crack</span>
 
-%% Head and transition geometry
-head = 0.75;         % square head around drive (in)
-taper = 1.0;         % taper from head to beam (in), R 2.00 blend into beam
-Kt = 1.05;           % stress concentration at blended transition (update from FEM)
-x_beam = head/2 + taper;       % beam starts here, from drive center (in)
-a_rigid = head/2 + taper/2;    % head and half of taper treated as rigid (in)
+<span style="color:#228B22;">%% Head and transition geometry</span>
+head = 0.75;         <span style="color:#228B22;">% square head around drive (in)</span>
+taper = 1.0;         <span style="color:#228B22;">% taper from head to beam (in), R 2.00 blend into beam</span>
+Kt = 1.05;           <span style="color:#228B22;">% stress concentration at blended transition (update from FEM)</span>
+x_beam = head/2 + taper;       <span style="color:#228B22;">% beam starts here, from drive center (in)</span>
+a_rigid = head/2 + taper/2;    <span style="color:#228B22;">% head and half of taper treated as rigid (in)</span>
 
-%% Requirements and design margin
-delta_req = 1.0;     % min deflection (in)
-Xo = 2;              % yield
-XK = 2;              % crack growth
-XS = 1.5;            % fatigue
-margin = 1.05;       % 5% extra on safety factors for Kt / FEM uncertainty
+<span style="color:#228B22;">%% Requirements and design margin</span>
+delta_req = 1.0;     <span style="color:#228B22;">% min deflection (in)</span>
+Xo = 2;              <span style="color:#228B22;">% yield</span>
+XK = 2;              <span style="color:#228B22;">% crack growth</span>
+XS = 1.5;            <span style="color:#228B22;">% fatigue</span>
+margin = 1.05;       <span style="color:#228B22;">% 5% extra on safety factors for Kt / FEM uncertainty</span>
 
-%% Practical size limits
-h_vals = 0.25:0.01:1.00;     % width (in)
-b_vals = 0.25:0.05:1.25;     % thickness (in), max 1.25 for grip
+<span style="color:#228B22;">%% Practical size limits</span>
+h_vals = 0.25:0.01:1.00;     <span style="color:#228B22;">% width (in)</span>
+b_vals = 0.25:0.05:1.25;     <span style="color:#228B22;">% thickness (in), max 1.25 for grip</span>
 [H, B] = meshgrid(h_vals, b_vals);
 
-%% Stress and deflection for every design
+<span style="color:#228B22;">%% Stress and deflection for every design</span>
 P = M/L;
 I = B.*H.^3/12;
 delta = P*(L - a_rigid)^3./(3*E*I);
@@ -219,68 +214,70 @@ SF_strength = sy./sigma;
 SF_crack = KIC./(Y*sigma*sqrt(pi*a));
 SF_fatigue = sfatigue./sigma;
 
-%% Pick the design with the most deflection that meets everything
-ok = (SF_strength >= margin*Xo) & (SF_crack >= margin*XK) & ...
-     (SF_fatigue >= margin*XS) & (delta >= delta_req);
+<span style="color:#228B22;">%% Pick the design with the most deflection that meets everything</span>
+ok = (SF_strength &gt;= margin*Xo) &amp; (SF_crack &gt;= margin*XK) &amp; ...
+     (SF_fatigue &gt;= margin*XS) &amp; (delta &gt;= delta_req);
 delta(~ok) = NaN;
 [~, k] = max(delta(:));
 
 h = H(k);  b = B(k);
 d = delta(k);  sig = sigma(k);
-weight = rho*b*h*L;      % beam only, see CAD for full part
+weight = rho*b*h*L;      <span style="color:#228B22;">% beam only, see CAD for full part</span>
 
-%% Print final design
-pf = {'FAIL', 'PASS'};
-fprintf('Optimized design: %s\n\n', name);
-fprintf('Dimensions\n');
-fprintf('  L = %.2f in, h = %.2f in, b = %.2f in\n', L, h, b);
-fprintf('  head = %.2f in square, taper = %.2f in, R 2.00 blend\n\n', head, taper);
-fprintf('Requirement checks\n');
-fprintf('  deflection = %.3f in       (need >= %.1f)   %s\n', d, delta_req, pf{(d >= delta_req)+1});
-fprintf('  SF strength = %.2f         (need >= %.1f)   %s\n', sy/sig, Xo, pf{(sy/sig >= Xo)+1});
-fprintf('  SF crack growth = %.2f     (need >= %.1f)   %s\n', KIC/(Y*sig*sqrt(pi*a)), XK, ...
-    pf{(KIC/(Y*sig*sqrt(pi*a)) >= XK)+1});
-fprintf('  SF fatigue = %.2f          (need >= %.1f)   %s\n\n', sfatigue/sig, XS, pf{(sfatigue/sig >= XS)+1});
-fprintf('  max normal stress = %.2f ksi\n', sig/1000);
-fprintf('  weight = %.2f lb, material cost = $%.2f\n', weight, weight*cost);
-```
+<span style="color:#228B22;">%% Check each requirement</span>
+SF_s = sy/sig;
+SF_k = KIC/(Y*sig*sqrt(pi*a));
+SF_f = sfatigue/sig;
+result = [<span style="color:#A020F0;">"FAIL"</span>, <span style="color:#A020F0;">"PASS"</span>];
+
+<span style="color:#228B22;">%% Print final design</span>
+fprintf(<span style="color:#A020F0;">'Optimized design: %s\n\n'</span>, name);
+fprintf(<span style="color:#A020F0;">'Dimensions\n'</span>);
+fprintf(<span style="color:#A020F0;">'  L = %.2f in, h = %.2f in, b = %.2f in\n'</span>, L, h, b);
+fprintf(<span style="color:#A020F0;">'  head = %.2f in square, taper = %.2f in, R 2.00 blend\n\n'</span>, head, taper);
+fprintf(<span style="color:#A020F0;">'Requirement checks\n'</span>);
+fprintf(<span style="color:#A020F0;">'  deflection = %.3f in       (need &gt;= %.1f)   %s\n'</span>, d, delta_req, result((d &gt;= delta_req) + 1));
+fprintf(<span style="color:#A020F0;">'  SF strength = %.2f         (need &gt;= %.1f)   %s\n'</span>, SF_s, Xo, result((SF_s &gt;= Xo) + 1));
+fprintf(<span style="color:#A020F0;">'  SF crack growth = %.2f     (need &gt;= %.1f)   %s\n'</span>, SF_k, XK, result((SF_k &gt;= XK) + 1));
+fprintf(<span style="color:#A020F0;">'  SF fatigue = %.2f          (need &gt;= %.1f)   %s\n\n'</span>, SF_f, XS, result((SF_f &gt;= XS) + 1));
+fprintf(<span style="color:#A020F0;">'  max normal stress = %.2f ksi\n'</span>, sig/1000);
+fprintf(<span style="color:#A020F0;">'  weight = %.2f lb, material cost = $%.2f\n'</span>, weight, weight*cost);</pre>
 </details>
 
-```text
-Optimized design: Al 7349-T76511
+<pre style="background:#ffffff; border:1px solid #d0d0d0; border-left:4px solid #3a3f58; border-radius:4px; padding:12px 14px; margin:1em 0; font-family:Consolas, 'Courier New', monospace; font-size:0.85em; line-height:1.45; overflow-x:auto; color:#000;">Optimized design: Al 7349-T76511
 
 Dimensions
   L = 16.00 in, h = 0.34 in, b = 1.25 in
   head = 0.75 in square, taper = 1.00 in, R 2.00 blend
 
 Requirement checks
-  deflection = 1.026 in       (need >= 1.0)   PASS
-  SF strength = 3.51         (need >= 2.0)   PASS
-  SF crack growth = 2.65     (need >= 2.0)   PASS
-  SF fatigue = 1.59          (need >= 1.5)   PASS
+  deflection = 1.026 in       (need &gt;= 1.0)   PASS
+  SF strength = 3.51         (need &gt;= 2.0)   PASS
+  SF crack growth = 2.65     (need &gt;= 2.0)   PASS
+  SF fatigue = 1.59          (need &gt;= 1.5)   PASS
 
   max normal stress = 23.91 ksi
-  weight = 0.70 lb, material cost = $1.81
-```
+  weight = 0.70 lb, material cost = $1.81</pre>
 
 <div style="text-align:center; margin:1.5em 0;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_sizing_map.png" alt="Deflection map over handle width and thickness" style="max-width:80%; height:auto;"><p style="margin-top:6px; font-size:0.9em;"><em>Load-point deflection over every h and b combination. Only the thin black region meets every requirement, and the star marks the optimum.</em></p></div>
 
 Fatigue is the governing requirement. All three safety factors divide a material property by the same bending stress, so once the stress is pushed up to the fatigue limit, the strength and crack growth safety factors (3.51 and 2.65) are automatically higher. They are set by the property ratios of 7349, not by extra material.
 
-I modeled the final design in SOLIDWORKS. I used R 2.00 in blends where the taper meets the beam so the width changes smoothly instead of at a sharp corner, which would create a stress concentration right where the bending stress is highest. The drive is modeled as a separate steel body (see the material section).
+I modeled the final design in SOLIDWORKS. I used R 2.00 in blends where the taper meets the beam so the width changes smoothly instead of at a sharp corner, which would create a stress concentration right where the bending stress is highest.
 
 <div style="text-align:center; margin:1.5em 0;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_cad_sketch.png" alt="Dimensioned top-view sketch" style="max-width:100%; height:auto;"><p style="margin-top:6px; font-size:0.9em;"><em>Dimensioned top-view sketch (in)</em></p></div>
 
 <div style="display:flex; gap:16px; flex-wrap:wrap; margin:1.5em 0;"><figure style="flex:1; min-width:220px; margin:0; text-align:center;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_cad_top.png" alt="Top view of CAD" style="width:100%; height:120px; object-fit:contain;"><figcaption style="margin-top:6px; font-size:0.9em;"><em>Top view</em></figcaption></figure><figure style="flex:1; min-width:220px; margin:0; text-align:center;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_cad_side.png" alt="Side view of CAD" style="width:100%; height:120px; object-fit:contain;"><figcaption style="margin-top:6px; font-size:0.9em;"><em>Side view</em></figcaption></figure></div>
 
-| Dimension | Value |
-|---|---|
-| Drive center to load point, $L$ | 16.00 in |
-| Beam width, $h$ | 0.34 in |
-| Thickness, $b$ | 1.25 in |
-| Head | 0.75 × 0.75 in, R 0.06 corners |
-| Taper | 1.00 in long, 0.75 to 0.34 in wide, R 0.10 at head, R 2.00 into beam |
-| Drive | 0.375 in square, 0.5 in tall |
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Dimension</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Value</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Drive center to load point, $L$</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">16.00 in</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Beam width, $h$</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.34 in</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Thickness, $b$</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.25 in</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Head</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.75 × 0.75 in, R 0.06 corners</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Taper</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.00 in long, 0.75 to 0.34 in wide, R 0.10 at head, R 2.00 into beam</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Drive</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.375 in square, 0.5 in tall</td></tr>
+</table></div>
 
 ### Material Selection
 
@@ -290,13 +287,14 @@ $$\frac{\sigma_{allow}}{E}\ \ge\ \frac{1.5\,\delta\,h_{min}}{L^{2}} = 1.83\times
 
 Because $\sigma_{allow}$ comes from three failure modes, I split this into three slope-1 selection lines, one per Granta chart:
 
-| Failure mode | Index condition | Line passes through |
-|---|---|---|
-| Static (X<sub>o</sub> = 2) | σ<sub>y</sub>/E ≥ 3.7 × 10⁻³ | E = 10 × 10⁶ psi, σ<sub>y</sub> = 37 ksi |
-| Crack growth (X<sub>K</sub> = 2) | K<sub>IC</sub>/E ≥ 1.45 × 10⁻³ √in | E = 10 × 10⁶ psi, K<sub>IC</sub> = 14.5 ksi√in |
-| Fatigue (X<sub>S</sub> = 1.5) | σ<sub>fat</sub>/E ≥ 2.7 × 10⁻³ | E = 10 × 10⁶ psi, σ<sub>fat</sub> = 27.5 ksi |
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Failure mode</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Index condition</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Line passes through</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Static (X<sub>o</sub> = 2)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">σ<sub>y</sub>/E ≥ 3.7 × 10⁻³</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">E = 10 × 10⁶ psi, σ<sub>y</sub> = 37 ksi</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Crack growth (X<sub>K</sub> = 2)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">K<sub>IC</sub>/E ≥ 1.45 × 10⁻³ √in</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">E = 10 × 10⁶ psi, K<sub>IC</sub> = 14.5 ksi√in</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fatigue (X<sub>S</sub> = 1.5)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">σ<sub>fat</sub>/E ≥ 2.7 × 10⁻³</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">E = 10 × 10⁶ psi, σ<sub>fat</sub> = 27.5 ksi</td></tr>
+</table></div>
 
-**Stage 1, limits:** I required the material to be recyclable, have acceptable or excellent fresh water corrosion resistance and cost under $10/lb. I also set $E \ge 3 \times 10^6$ psi to remove plain polymers and foams, since their stiffness changes with temperature and humidity and they creep under load, so the wrench would lose its calibration.
+**Stage 1, limits:** I required the material to be recyclable, have acceptable or excellent fresh water corrosion resistance and price under 10 USD/lb. I also set $E \ge 3 \times 10^6$ psi to remove plain polymers and foams, since their stiffness changes with temperature and humidity and they creep under load, so the wrench would lose its calibration.
 
 <div style="text-align:center; margin:1.5em 0;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_granta_limits.png" alt="Granta limit stage" style="max-width:50%; height:auto;"><p style="margin-top:6px; font-size:0.9em;"><em>Limit stage: 1960 of 3904 materials pass</em></p></div>
 
@@ -312,110 +310,108 @@ From this chart I kept the best two materials in each metal family: two 7xxx alu
 
 The tool steels were eliminated by the fracture toughness criterion, which is the same reason the M42 baseline failed crack growth. The fatigue chart uses Granta's 10⁷ cycle values, which is stricter than the 10⁵ cycle requirement, so I kept the aluminum alloys even though they sit near the line and checked them properly at 10⁵ cycles using Granta's fatigue strength model (R = −1). For each of the four finalists I took the conservative (lower) end of every property range and sized each one for the same 1.25 in deflection in MATLAB:
 
-<details markdown="1">
-<summary><strong>MATLAB script: material_comparison.m</strong> (click to expand)</summary>
-
-```matlab
-% MAE 3270 - Torque Wrench Design Project
-% Material comparison of Granta shortlist
-% Trevor Crouse (tjc252)
-%
-% Uses the lower (conservative) Granta value for each property.
-% For each material, finds the allowable stress from the three failure
-% criteria, sizes the handle for the target deflection, and compares.
+<details style="margin:1em 0; border:1px solid #d0d0d0; border-radius:4px; background:#fafafa; padding:8px 12px;">
+<summary style="cursor:pointer;"><strong>MATLAB script: material_comparison.m</strong> (click to expand)</summary>
+<pre style="background:#f5f5f5; border:1px solid #d0d0d0; border-radius:4px; padding:12px 14px; margin:8px 0 0 0; font-family:Consolas, 'Courier New', monospace; font-size:0.82em; line-height:1.45; overflow-x:auto; max-height:480px; overflow-y:auto; color:#000;"><span style="color:#228B22;">% MAE 3270 - Torque Wrench Design Project</span>
+<span style="color:#228B22;">% Material comparison of Granta shortlist</span>
+<span style="color:#228B22;">% Trevor Crouse (tjc252)</span>
+<span style="color:#228B22;">%</span>
+<span style="color:#228B22;">% Uses the lower (conservative) Granta value for each property.</span>
+<span style="color:#228B22;">% For each material, finds the allowable stress from the three failure</span>
+<span style="color:#228B22;">% criteria, sizes the handle for the target deflection, and compares.</span>
 
 clear; clc; close all;
 
-%% Design requirements
-M = 600;          % rated torque (in-lbf)
-L = 16;           % length from drive to load point (in)
-delta = 1.25;     % target deflection (in), 1.0 required + margin
-a = 0.04;         % assumed crack depth (in)
-Y = 1.12;         % edge crack geometry factor
-Xo = 2;           % safety factor, yield
-XK = 2;           % safety factor, crack growth
-XS = 1.5;         % safety factor, fatigue
-h_min = 0.25;     % minimum practical width (in)
+<span style="color:#228B22;">%% Design requirements</span>
+M = 600;          <span style="color:#228B22;">% rated torque (in-lbf)</span>
+L = 16;           <span style="color:#228B22;">% length from drive to load point (in)</span>
+delta = 1.25;     <span style="color:#228B22;">% target deflection (in), 1.0 required + margin</span>
+a = 0.04;         <span style="color:#228B22;">% assumed crack depth (in)</span>
+Y = 1.12;         <span style="color:#228B22;">% edge crack geometry factor</span>
+Xo = 2;           <span style="color:#228B22;">% safety factor, yield</span>
+XK = 2;           <span style="color:#228B22;">% safety factor, crack growth</span>
+XS = 1.5;         <span style="color:#228B22;">% safety factor, fatigue</span>
+h_min = 0.25;     <span style="color:#228B22;">% minimum practical width (in)</span>
 
-%% Material data from Granta (Level 3)
-names = {'Al 7068-T6511', 'Al 7349-T6511', 'MP159', 'Elgiloy (CW)'};
-E     = [10.3   10.3   35.2   26.4]*1e6;   % Young's modulus (psi)
-sy    = [94     84     205    176 ]*1e3;   % yield strength (psi)
-sfat  = [39.9   38.0   125    112 ]*1e3;   % fatigue strength, 1e5 cycles, R=-1 (psi)
-KIC   = [16.2   25.2   109    109 ]*1e3;   % fracture toughness (psi*sqrt(in))
-rho   = [0.103  0.103  0.30   0.30];       % density (lb/in^3)
-cost  = [2.60   2.59   8.94   8.75];       % price ($/lb)
-speed = [198    237    23     26  ];       % machining speed (sfm)
+<span style="color:#228B22;">%% Material data from Granta (Level 3)</span>
+names = {<span style="color:#A020F0;">'Al 7068-T6511'</span>, <span style="color:#A020F0;">'Al 7349-T6511'</span>, <span style="color:#A020F0;">'MP159'</span>, <span style="color:#A020F0;">'Elgiloy (CW)'</span>};
+E     = [10.3   10.3   35.2   26.4]*1e6;   <span style="color:#228B22;">% Young's modulus (psi)</span>
+sy    = [94     84     205    176 ]*1e3;   <span style="color:#228B22;">% yield strength (psi)</span>
+sfat  = [39.9   38.0   125    112 ]*1e3;   <span style="color:#228B22;">% fatigue strength, 1e5 cycles, R=-1 (psi)</span>
+KIC   = [16.2   25.2   109    109 ]*1e3;   <span style="color:#228B22;">% fracture toughness (psi*sqrt(in))</span>
+rho   = [0.103  0.103  0.30   0.30];       <span style="color:#228B22;">% density (lb/in^3)</span>
+cost  = [2.60   2.59   8.94   8.75];       <span style="color:#228B22;">% price ($/lb)</span>
+speed = [198    237    23     26  ];       <span style="color:#228B22;">% machining speed (sfm)</span>
 
-%% Allowable stress for each failure mode
+<span style="color:#228B22;">%% Allowable stress for each failure mode</span>
 s_strength = sy/Xo;
 s_fatigue  = sfat/XS;
 s_fracture = KIC/(XK*Y*sqrt(pi*a));
 
-s_allow = min([s_strength; s_fatigue; s_fracture]);  % lowest one governs
-index = s_allow./E;                                  % material index
+s_allow = min([s_strength; s_fatigue; s_fracture]);  <span style="color:#228B22;">% lowest one governs</span>
+index = s_allow./E;                                  <span style="color:#228B22;">% material index</span>
 
-%% Size the handle for each material
-h = (2/3)*index*L^2/delta;      % width needed for target deflection (in)
-b = 6*M./(s_allow.*h.^2);       % thickness that brings stress to s_allow (in)
-weight = rho.*b.*h*L;           % lb
-matcost = weight.*cost;         % $
+<span style="color:#228B22;">%% Size the handle for each material</span>
+h = (2/3)*index*L^2/delta;      <span style="color:#228B22;">% width needed for target deflection (in)</span>
+b = 6*M./(s_allow.*h.^2);       <span style="color:#228B22;">% thickness that brings stress to s_allow (in)</span>
+weight = rho.*b.*h*L;           <span style="color:#228B22;">% lb</span>
+matcost = weight.*cost;         <span style="color:#228B22;">% $</span>
 
-index_req = 1.5*delta*h_min/L^2;   % minimum index needed with h >= h_min
+index_req = 1.5*delta*h_min/L^2;   <span style="color:#228B22;">% minimum index needed with h &gt;= h_min</span>
 
-%% Print results table
-modes = {'strength', 'fatigue', 'fracture'};
-fprintf('%-15s %8s %8s %8s %10s %9s %7s %7s %8s %7s %6s\n', 'Material', ...
-    'Str ksi', 'Fat ksi', 'Frac ksi', 'governs', 'index e3', 'h in', ...
-    'b in', 'W lb', 'cost $', 'sfm');
-for i = 1:length(names)
+<span style="color:#228B22;">%% Print results table</span>
+modes = {<span style="color:#A020F0;">'strength'</span>, <span style="color:#A020F0;">'fatigue'</span>, <span style="color:#A020F0;">'fracture'</span>};
+fprintf(<span style="color:#A020F0;">'%-15s %8s %8s %8s %10s %9s %7s %7s %8s %7s %6s\n'</span>, <span style="color:#A020F0;">'Material'</span>, ...
+    <span style="color:#A020F0;">'Str ksi'</span>, <span style="color:#A020F0;">'Fat ksi'</span>, <span style="color:#A020F0;">'Frac ksi'</span>, <span style="color:#A020F0;">'governs'</span>, <span style="color:#A020F0;">'index e3'</span>, <span style="color:#A020F0;">'h in'</span>, ...
+    <span style="color:#A020F0;">'b in'</span>, <span style="color:#A020F0;">'W lb'</span>, <span style="color:#A020F0;">'cost $'</span>, <span style="color:#A020F0;">'sfm'</span>);
+<span style="color:#0000FF;">for</span> i = 1:length(names)
     [~, k] = min([s_strength(i), s_fatigue(i), s_fracture(i)]);
-    fprintf('%-15s %8.1f %8.1f %8.1f %10s %9.2f %7.3f %7.3f %8.3f %7.2f %6d\n', ...
+    fprintf(<span style="color:#A020F0;">'%-15s %8.1f %8.1f %8.1f %10s %9.2f %7.3f %7.3f %8.3f %7.2f %6d\n'</span>, ...
         names{i}, s_strength(i)/1e3, s_fatigue(i)/1e3, s_fracture(i)/1e3, ...
         modes{k}, index(i)*1e3, h(i), b(i), weight(i), matcost(i), speed(i));
-end
-fprintf('\nRequired index (h >= %.2f in): %.2f e-3\n', h_min, index_req*1e3);
+<span style="color:#0000FF;">end</span>
+fprintf(<span style="color:#A020F0;">'\nRequired index (h &gt;= %.2f in): %.2f e-3\n'</span>, h_min, index_req*1e3);
 
-%% Plot 1: allowable stress from each failure mode
+<span style="color:#228B22;">%% Plot 1: allowable stress from each failure mode</span>
 figure;
 bar([s_strength; s_fatigue; s_fracture]'/1e3);
-set(gca, 'XTickLabel', names);
-ylabel('Allowable stress (ksi)');
-legend('Strength / X_o', 'Fatigue / X_S', 'Fracture / X_K', 'Location', 'northwest');
-title('Allowable Stress by Failure Mode (lowest bar governs)');
+set(gca, <span style="color:#A020F0;">'XTickLabel'</span>, names);
+ylabel(<span style="color:#A020F0;">'Allowable stress (ksi)'</span>);
+legend(<span style="color:#A020F0;">'Strength / X_o'</span>, <span style="color:#A020F0;">'Fatigue / X_S'</span>, <span style="color:#A020F0;">'Fracture / X_K'</span>, <span style="color:#A020F0;">'Location'</span>, <span style="color:#A020F0;">'northwest'</span>);
+title(<span style="color:#A020F0;">'Allowable Stress by Failure Mode (lowest bar governs)'</span>);
 grid on;
 
-%% Plot 2: material index vs. required value
+<span style="color:#228B22;">%% Plot 2: material index vs. required value</span>
 figure;
 bar(index*1e3);
 hold on;
-yline(index_req*1e3, 'r--', 'Required', 'LineWidth', 1.5);
-set(gca, 'XTickLabel', names);
-ylabel('\sigma_{allow} / E  (\times 10^{-3})');
-title('Material Index (higher = more deflection)');
+yline(index_req*1e3, <span style="color:#A020F0;">'r--'</span>, <span style="color:#A020F0;">'Required'</span>, <span style="color:#A020F0;">'LineWidth'</span>, 1.5);
+set(gca, <span style="color:#A020F0;">'XTickLabel'</span>, names);
+ylabel(<span style="color:#A020F0;">'\sigma_{allow} / E  (\times 10^{-3})'</span>);
+title(<span style="color:#A020F0;">'Material Index (higher = more deflection)'</span>);
 grid on;
 
-%% Plot 3: performance vs. cost (top left is best)
+<span style="color:#228B22;">%% Plot 3: performance vs. cost (top left is best)</span>
 figure;
-scatter(matcost, index*1e3, 80, 'filled');
+scatter(matcost, index*1e3, 80, <span style="color:#A020F0;">'filled'</span>);
 hold on;
-for i = 1:length(names)
+<span style="color:#0000FF;">for</span> i = 1:length(names)
     text(matcost(i)+0.1, index(i)*1e3, names{i});
-end
-yline(index_req*1e3, 'r--', 'Required', 'LineWidth', 1.5);
-xlabel('Material cost of handle ($)');
-ylabel('\sigma_{allow} / E  (\times 10^{-3})');
-title('Performance vs. Cost (top left = best)');
-grid on;
-```
+<span style="color:#0000FF;">end</span>
+yline(index_req*1e3, <span style="color:#A020F0;">'r--'</span>, <span style="color:#A020F0;">'Required'</span>, <span style="color:#A020F0;">'LineWidth'</span>, 1.5);
+xlabel(<span style="color:#A020F0;">'Material cost of handle ($)'</span>);
+ylabel(<span style="color:#A020F0;">'\sigma_{allow} / E  (\times 10^{-3})'</span>);
+title(<span style="color:#A020F0;">'Performance vs. Cost (top left = best)'</span>);
+grid on;</pre>
 </details>
 
-| Material | Strength/X<sub>o</sub> (ksi) | Fatigue/X<sub>S</sub> (ksi) | Fracture (ksi) | Governs | σ<sub>allow</sub>/E (×10⁻³) | h (in) | b (in) | Weight (lb) | Cost ($) | Machining (sfm) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Al 7068-T6511 | 47.0 | 26.6 | 20.4 | Fracture | 1.98 | 0.270 | 2.413 | 1.08 | 2.80 | 198 |
-| **Al 7349-T76511** | **42.0** | **25.3** | **31.7** | **Fatigue** | **2.46** | **0.336** | **1.260** | **0.70** | **1.81** | **237** |
-| MP159 | 102.5 | 83.3 | 137.3 | Fatigue | 2.37 | 0.323 | 0.413 | 0.64 | 5.74 | 23 |
-| Elgiloy (cold worked) | 88.0 | 74.7 | 137.3 | Fatigue | 2.83 | 0.386 | 0.323 | 0.60 | 5.24 | 26 |
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Material</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Strength/X<sub>o</sub> (ksi)</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Fatigue/X<sub>S</sub> (ksi)</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Fracture (ksi)</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Governs</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">σ<sub>allow</sub>/E (×10⁻³)</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">h (in)</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">b (in)</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Weight (lb)</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Cost (USD)</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Machining (sfm)</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Al 7068-T6511</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">47.0</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">26.6</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">20.4</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fracture</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.98</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.270</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">2.413</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.08</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">2.80</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">198</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>Al 7349-T76511</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>42.0</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>25.3</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>31.7</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>Fatigue</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>2.46</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>0.336</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>1.260</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>0.70</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>1.81</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>237</strong></td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">MP159</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">102.5</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">83.3</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">137.3</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fatigue</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">2.37</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.323</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.413</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.64</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">5.74</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">23</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Elgiloy (cold worked)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">88.0</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">74.7</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">137.3</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fatigue</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">2.83</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.386</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.323</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.60</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">5.24</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">26</td></tr>
+</table></div>
 
 <div style="display:flex; gap:16px; flex-wrap:wrap; margin:1.5em 0;"><figure style="flex:1; min-width:220px; margin:0; text-align:center;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_allowable_stress.png" alt="Allowable stress by failure mode" style="width:100%; height:280px; object-fit:contain;"><figcaption style="margin-top:6px; font-size:0.9em;"><em>Allowable stress by failure mode (lowest bar governs)</em></figcaption></figure><figure style="flex:1; min-width:220px; margin:0; text-align:center;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_material_index.png" alt="Material index vs required" style="width:100%; height:280px; object-fit:contain;"><figcaption style="margin-top:6px; font-size:0.9em;"><em>Material index vs. the required value</em></figcaption></figure></div>
 
@@ -423,18 +419,17 @@ grid on;
 
 I selected **Al 7349-T76511**. It meets every requirement at the lowest cost, machines about 9 times faster than the cobalt alloys and avoids their dependence on cobalt, which Granta flags as a critical material. Elgiloy has the highest index, but it costs almost 3 times as much for about 15% more performance. 7068 is actually the strongest aluminum alloy, but its low fracture toughness makes crack growth govern, which forces a 2.4 in wide handle that is heavier and more expensive. This was a good reminder that the strongest material is not always the best one. The T76 temper is overaged, which trades a little strength for better toughness and stress corrosion resistance.
 
-| Property (Al 7349-T76511, conservative values) | Value |
-|---|---|
-| Young's modulus | 10.3 × 10⁶ psi |
-| Poisson's ratio | 0.33 |
-| Yield strength | 84 ksi |
-| Tensile strength | 90.9 ksi |
-| Fatigue strength (10⁵ cycles, R = −1) | 38.0 ksi |
-| Fracture toughness | 25.2 ksi√in |
-| Density | 0.103 lb/in³ |
-| Price | $2.59/lb |
-
-**Drive insert:** I checked the drive separately. A 3/8 in square drive carrying 600 in-lbf sees about $\tau = T/(0.208a^3) \approx 55$ ksi of shear, which is above the shear yield of 7349 (about 48 ksi). Like commercial wrenches, the drive is a hardened steel insert pressed into the aluminum head, so I modeled it as a separate steel body ($E = 29.7 \times 10^6$ psi, $\nu = 0.29$) with bonded contact. This also protects the drive from wear and galling against sockets.
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Property (Al 7349-T76511, conservative values)</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Value</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Young's modulus</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">10.3 × 10⁶ psi</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Poisson's ratio</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.33</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Yield strength</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">84 ksi</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Tensile strength</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">90.9 ksi</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fatigue strength (10⁵ cycles, R = −1)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">38.0 ksi</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fracture toughness</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">25.2 ksi√in</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Density</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.103 lb/in³</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Price</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">2.59 USD/lb</td></tr>
+</table></div>
 
 ### Loads and Boundary Conditions
 
@@ -443,7 +438,7 @@ I selected **Al 7349-T76511**. It meets every requirement at the lowest cost, ma
 - **Fixed support:** zero displacement on all four side faces of the upper 0.4 in of the drive, which represents the socket gripping the drive.
 - **Force:** $P = T/L = 600/16 = 37.5$ lbf applied to the end face of the beam in the +z direction, which bends the beam in the plane of its width $h$. In the CAD coordinate system, x runs along the handle, y is the thickness $b$ and z is the width $h$, which is different from the handout figure.
 - **Everywhere else:** traction free.
-- **Materials:** Al 7349-T76511 for the handle and steel for the drive.
+- **Material:** Al 7349-T76511 for the whole part.
 
 ### Normal Stress Contours
 
@@ -455,40 +450,43 @@ I selected **Al 7349-T76511**. It meets every requirement at the lowest cost, ma
 
 ### FEM Results Summary
 
-| Result | Hand calculation | FEM |
-|---|---|---|
-| Max normal stress (anywhere) | n/a | 70.0 ksi tension / −70.2 ksi compression, at the drive corners |
-| Peak stress in the beam | 23.9 ksi | 22.8 ksi |
-| Load-point deflection | 1.03 in | 1.14 in |
-| Sensitivity (δ/T) | 1.71 × 10⁻³ in per in-lbf | 1.90 × 10⁻³ in per in-lbf |
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Result</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Hand calculation</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">FEM</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Max normal stress (anywhere)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">n/a</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">70.0 ksi tension / −70.2 ksi compression, at the drive corners</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Peak stress in the beam</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">23.9 ksi</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">22.8 ksi</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Load-point deflection</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.03 in</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.14 in</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Sensitivity (δ/T)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.71 × 10⁻³ in per in-lbf</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.90 × 10⁻³ in per in-lbf</td></tr>
+</table></div>
 
 <div style="text-align:center; margin:1.5em 0;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_final_deformation.png" alt="Final design total deformation" style="max-width:100%; height:auto;"><p style="margin-top:6px; font-size:0.9em;"><em>Final design total deformation, 1.14 in at the load point</em></p></div>
 
-The ±70 ksi maximum sits at the sharp corners where the fixed steel drive is bonded to the aluminum head, right next to the clamp. Like the baseline, this is a stress singularity from the idealized fixed boundary and the sharp, bonded corner between two materials, so it does not represent the real stress. In the actual wrench the steel drive sits in a bore and spreads the load over its depth, and that joint would need its own detailed analysis. The stress that controls the handle design is the 22.8 ksi peak in the beam, which matches the hand calculation within 5%. The FEM deflection is 11% higher than my hand calculation because the hand model treats the head as perfectly rigid, which makes the hand calculation conservative.
+The ±70 ksi maximum sits at the sharp corners where the drive meets the head, right next to the fixed support. Like the baseline, this is a stress singularity from the idealized fixed boundary and the sharp re-entrant corner, so it does not represent the real stress, and that joint would need its own detailed analysis in a real design. The stress that controls the handle design is the 22.8 ksi peak in the beam, which matches the hand calculation within 5%. The FEM deflection is 11% higher than my hand calculation because the hand model treats the head as perfectly rigid, which makes the hand calculation conservative.
 
 Using the FEM beam stress, the final design meets every requirement:
 
-| Requirement | Target | FEM result | Pass |
-|---|---|---|---|
-| Load-point deflection | ≥ 1.0 in | 1.14 in | ✓ |
-| Static safety factor, 84 / 22.8 | ≥ 2 | 3.68 | ✓ |
-| Crack growth safety factor, 25.2 / (1.12 × 22.8 × √(π·0.04)) | ≥ 2 | 2.78 | ✓ |
-| Fatigue safety factor, 38.0 / 22.8 | ≥ 1.5 | 1.67 | ✓ |
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Requirement</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Target</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">FEM result</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Pass</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Load-point deflection</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">≥ 1.0 in</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.14 in</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">✓</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Static safety factor, 84 / 22.8</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">≥ 2</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">3.68</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">✓</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Crack growth safety factor, 25.2 / (1.12 × 22.8 × √(π·0.04))</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">≥ 2</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">2.78</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">✓</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fatigue safety factor, 38.0 / 22.8</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">≥ 1.5</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.67</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">✓</td></tr>
+</table></div>
 
 Compared to the baseline, the final design deflects about 2.4 times more (1.14 in vs. 0.467 in in FEM), so the wrench is much more sensitive and easier to read.
 
 ### Weight, Cost and Environmental Factors
 
-| | Baseline (M42 steel) | Final (Al 7349 handle, steel drive) |
-|---|---|---|
-| Weight | 1.04 lb | 0.80 lb |
-| Material cost | $6.26 | $2.05 |
-| Recyclable | Yes | Yes (Granta lists 34% recycled content in current supply) |
-| Machinability | Average | Good (237 sfm machining speed) |
-| Fresh water corrosion | Acceptable | Excellent |
-| Salt water corrosion | n/a | Acceptable |
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;"></th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Baseline (M42 steel)</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Final (Al 7349-T76511)</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Weight</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.04 lb</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.79 lb</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Material cost</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">6.26 USD</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">2.05 USD</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Recyclable</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Yes</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Yes (Granta lists 34% recycled content in current supply)</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Machinability</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Average</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Good (237 sfm machining speed)</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fresh water corrosion</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Acceptable</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Excellent</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Salt water corrosion</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">n/a</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Acceptable</td></tr>
+</table></div>
 
-The final weight comes from the CAD volume (7.67 in³) with the 7349 density for the handle and steel density for the drive, and the cost is raw material only. The final design is about 23% lighter and 67% cheaper in material than the baseline while being more than twice as sensitive. The one durability concern is that Granta rates 7349 as susceptible to stress corrosion cracking in chloride environments. A torque wrench is not under sustained load, so the risk is low, but I would anodize the handle to protect it.
+The final weight comes from the CAD volume (7.67 in³) and the 7349 density, and the cost is raw material only. The final design is about 24% lighter and 67% cheaper in material than the baseline while being more than twice as sensitive. The one durability concern is that Granta rates 7349 as susceptible to stress corrosion cracking in chloride environments. A torque wrench is not under sustained load, so the risk is low, but I would anodize the handle to protect it.
 
 ---
 
@@ -498,7 +496,7 @@ The final weight comes from the CAD volume (7.67 in³) with the 7349 density for
 
 - **Grip and usability:** the 0.34 in beam is too thin to hold comfortably, so a real wrench would need a rubber or polymer grip on a pivot at the load point so the force is always applied at $L$.
 - **Interchangeable drive:** a removable, hardened steel socket head would let one handle work with different drive sizes and would be replaceable when it wears.
-- **Corrosion and rust:** anodizing the aluminum, a corrosion-resistant finish on the steel drive and preventing galvanic corrosion where the two metals touch, since the wrench will see water, oils and solvents in a shop.
+- **Corrosion and rust:** anodizing the aluminum and, if a steel socket head is used, preventing galvanic corrosion where the two metals touch, since the wrench will see water, oils and solvents in a shop.
 - **Tolerancing:** the drive has to fit standard 3/8 in sockets, and since the reading depends on $h^3$, small machining variations in the beam width change the calibration.
 - **Safety:** the wrench has to fail safely if it is overloaded or misused (cheater bars, side loading, dropping) instead of cracking suddenly.
 - **Aesthetics:** a clear and durable scale, and an anodized finish that looks like a quality tool.
@@ -527,9 +525,12 @@ I want to go into aerospace and find new, applicable ways to use aerodynamics co
 ## References
 
 1. MAE 3270 Fall 2026, *Last HW, Design Project*, Cornell University.
-2. Ansys Granta EduPack 2026 R1, Level 3 database, including the *Aluminum, 7349, T6511* datasheet. ANSYS, Inc.
-3. ANSYS Mechanical 2026 R1 (Student). ANSYS, Inc.
-4. SOLIDWORKS. Dassault Systèmes.
+2. MAE 3270 Fall 2026 lecture notes on fracture, fatigue and finite element analysis, Cornell University.
+3. Ansys Granta EduPack 2026 R1, Level 3 database, including the *Aluminum, 7349, T6511* datasheet. ANSYS, Inc.
+4. M. F. Ashby, *Materials Selection in Mechanical Design*, 5th ed., Butterworth-Heinemann, 2017.
+5. F. P. Beer, E. R. Johnston, J. T. DeWolf and D. F. Mazurek, *Mechanics of Materials*, McGraw-Hill.
+6. ANSYS Mechanical 2026 R1 (Student). ANSYS, Inc.
+7. SOLIDWORKS. Dassault Systèmes.
 
 ---
 
