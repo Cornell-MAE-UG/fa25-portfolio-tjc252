@@ -42,11 +42,7 @@ $$P=\frac{T}{L} \qquad I=\frac{bh^{3}}{12} \qquad \delta=\frac{PL^{3}}{3EI} \qqu
 
 <details style="margin:1em 0; border:1px solid #d0d0d0; border-radius:4px; background:#fafafa; padding:8px 12px;">
 <summary style="cursor:pointer;"><strong>MATLAB script: baseline_wrench.m</strong> (click to expand)</summary>
-<pre style="background:#f5f5f5; border:1px solid #d0d0d0; border-radius:4px; padding:12px 14px; margin:8px 0 0 0; font-family:Consolas, 'Courier New', monospace; font-size:0.82em; line-height:1.45; overflow-x:auto; max-height:480px; overflow-y:auto; color:#000;"><span style="color:#228B22;">% MAE 3270 - Torque Wrench Design Project</span>
-<span style="color:#228B22;">% Baseline design hand calculations</span>
-<span style="color:#228B22;">% Trevor Crouse (tjc252)</span>
-
-clear; clc;
+<pre style="background:#f5f5f5; border:1px solid #d0d0d0; border-radius:4px; padding:12px 14px; margin:8px 0 0 0; font-family:Consolas, 'Courier New', monospace; font-size:0.82em; line-height:1.45; overflow-x:auto; max-height:480px; overflow-y:auto; color:#000;">clear; clc;
 
 <span style="color:#228B22;">%% Inputs: load, dimensions, and material properties</span>
 name = <span style="color:#A020F0;">'M42 Steel'</span>;  <span style="color:#228B22;">% material name</span>
@@ -160,16 +156,7 @@ Using the material I selected (Al 7349-T76511, see the next section), I wrote an
 
 <details style="margin:1em 0; border:1px solid #d0d0d0; border-radius:4px; background:#fafafa; padding:8px 12px;">
 <summary style="cursor:pointer;"><strong>MATLAB script: optimized_wrench.m</strong> (click to expand)</summary>
-<pre style="background:#f5f5f5; border:1px solid #d0d0d0; border-radius:4px; padding:12px 14px; margin:8px 0 0 0; font-family:Consolas, 'Courier New', monospace; font-size:0.82em; line-height:1.45; overflow-x:auto; max-height:480px; overflow-y:auto; color:#000;"><span style="color:#228B22;">% MAE 3270 - Torque Wrench Design Project</span>
-<span style="color:#228B22;">% Optimized design: sizes the handle, then prints the final design</span>
-<span style="color:#228B22;">% Trevor Crouse (tjc252)</span>
-<span style="color:#228B22;">%</span>
-<span style="color:#228B22;">% Checks every combination of width h (0.01 in steps) and thickness</span>
-<span style="color:#228B22;">% b (0.05 in steps, practical stock sizes), keeps the designs that meet</span>
-<span style="color:#228B22;">% all requirements with a design margin, and picks the one with the</span>
-<span style="color:#228B22;">% largest load point deflection.</span>
-
-clear; clc;
+<pre style="background:#f5f5f5; border:1px solid #d0d0d0; border-radius:4px; padding:12px 14px; margin:8px 0 0 0; font-family:Consolas, 'Courier New', monospace; font-size:0.82em; line-height:1.45; overflow-x:auto; max-height:480px; overflow-y:auto; color:#000;">clear; clc;
 
 <span style="color:#228B22;">%% Inputs: load and material properties</span>
 name = <span style="color:#A020F0;">'Al 7349-T76511'</span>;
@@ -267,7 +254,9 @@ I modeled the final design in SOLIDWORKS. I used R 2.00 in blends where the tape
 
 <div style="text-align:center; margin:1.5em 0;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_cad_sketch.png" alt="Dimensioned top-view sketch" style="max-width:100%; height:auto;"><p style="margin-top:6px; font-size:0.9em;"><em>Dimensioned top-view sketch (in)</em></p></div>
 
-<div style="display:flex; gap:16px; flex-wrap:wrap; margin:1.5em 0;"><figure style="flex:1; min-width:220px; margin:0; text-align:center;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_cad_top.png" alt="Top view of CAD" style="width:100%; height:120px; object-fit:contain;"><figcaption style="margin-top:6px; font-size:0.9em;"><em>Top view</em></figcaption></figure><figure style="flex:1; min-width:220px; margin:0; text-align:center;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_cad_side.png" alt="Side view of CAD" style="width:100%; height:120px; object-fit:contain;"><figcaption style="margin-top:6px; font-size:0.9em;"><em>Side view</em></figcaption></figure></div>
+<div style="text-align:center; margin:1.5em 0;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_cad_top.png" alt="Top view of CAD" style="max-width:100%; height:auto;"><p style="margin-top:6px; font-size:0.9em;"><em>Top view</em></p></div>
+
+<div style="text-align:center; margin:1.5em 0;"><img src="/fa25-portfolio-tjc252/assets/images/wrench_cad_side.png" alt="Side view of CAD" style="max-width:100%; height:auto;"><p style="margin-top:6px; font-size:0.9em;"><em>Side view</em></p></div>
 
 <div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
 <tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Dimension</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Value</th></tr>
@@ -312,15 +301,7 @@ The tool steels were eliminated by the fracture toughness criterion, which is th
 
 <details style="margin:1em 0; border:1px solid #d0d0d0; border-radius:4px; background:#fafafa; padding:8px 12px;">
 <summary style="cursor:pointer;"><strong>MATLAB script: material_comparison.m</strong> (click to expand)</summary>
-<pre style="background:#f5f5f5; border:1px solid #d0d0d0; border-radius:4px; padding:12px 14px; margin:8px 0 0 0; font-family:Consolas, 'Courier New', monospace; font-size:0.82em; line-height:1.45; overflow-x:auto; max-height:480px; overflow-y:auto; color:#000;"><span style="color:#228B22;">% MAE 3270 - Torque Wrench Design Project</span>
-<span style="color:#228B22;">% Material comparison of Granta shortlist</span>
-<span style="color:#228B22;">% Trevor Crouse (tjc252)</span>
-<span style="color:#228B22;">%</span>
-<span style="color:#228B22;">% Uses the lower (conservative) Granta value for each property.</span>
-<span style="color:#228B22;">% For each material, finds the allowable stress from the three failure</span>
-<span style="color:#228B22;">% criteria, sizes the handle for the target deflection, and compares.</span>
-
-clear; clc; close all;
+<pre style="background:#f5f5f5; border:1px solid #d0d0d0; border-radius:4px; padding:12px 14px; margin:8px 0 0 0; font-family:Consolas, 'Courier New', monospace; font-size:0.82em; line-height:1.45; overflow-x:auto; max-height:480px; overflow-y:auto; color:#000;">clear; clc; close all;
 
 <span style="color:#228B22;">%% Design requirements</span>
 M = 600;          <span style="color:#228B22;">% rated torque (in-lbf)</span>
@@ -525,12 +506,10 @@ I want to go into aerospace and find new, applicable ways to use aerodynamics co
 ## References
 
 1. MAE 3270 Fall 2026, *Last HW, Design Project*, Cornell University.
-2. MAE 3270 Fall 2026 lecture notes on fracture, fatigue and finite element analysis, Cornell University.
+2. N. E. Dowling, S. L. Kampe and M. V. Kral, *Mechanical Behavior of Materials*, 5th ed., Pearson.
 3. Ansys Granta EduPack 2026 R1, Level 3 database, including the *Aluminum, 7349, T6511* datasheet. ANSYS, Inc.
-4. M. F. Ashby, *Materials Selection in Mechanical Design*, 5th ed., Butterworth-Heinemann, 2017.
-5. F. P. Beer, E. R. Johnston, J. T. DeWolf and D. F. Mazurek, *Mechanics of Materials*, McGraw-Hill.
-6. ANSYS Mechanical 2026 R1 (Student). ANSYS, Inc.
-7. SOLIDWORKS. Dassault Systèmes.
+4. ANSYS Mechanical 2026 R1 (Student). ANSYS, Inc.
+5. SOLIDWORKS. Dassault Systèmes.
 
 ---
 
