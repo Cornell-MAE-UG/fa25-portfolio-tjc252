@@ -76,3 +76,16 @@ permalink: /projects/
 </div>
 </div>
 </div>
+
+<div style="flex:1; min-width:260px; border:1px solid #dee2e6; border-radius:6px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.07);">
+<div style="background-color:#3a3f58; color:white; padding:14px 18px;">
+<div style="font-size:0.8em; color:#aab0cc; margin-bottom:4px;">MAE 3270 — Mechanics of Engineering Materials</div>
+<div style="font-size:1.15em; font-weight:bold;">Torque Wrench Design</div>
+</div>
+<div style="padding:14px 18px; font-size:0.93em; line-height:1.65; background:white;">
+<img src="/fa25-portfolio-tjc252/assets/images/wrench_final_cad.png" alt="Torque Wrench" style="width:100%; height:160px; object-fit:contain; background:#f7f8fa; border-radius:4px; margin-bottom:10px;">
+<p style="margin:0 0 10px 0;">Designed a 3/8 in drive indicating torque wrench rated for 600 in-lbf. Selected Al 7349 through Granta material indices, sized the handle with a MATLAB optimization against yield, crack growth and fatigue, and verified the design with FEA, achieving 2.4× the baseline sensitivity at 23% less weight.</p>
+<p style="margin:0 0 12px 0;"><strong>Tools:</strong> MATLAB · Ansys Granta · SOLIDWORKS · ANSYS Mechanical</p>
+<a href="/fa25-portfolio-tjc252/projects/2026-Torque-Wrench/" style="display:inline-block; background-color:#3a3f58; color:white; padding:7px 16px; border-radius:4px; font-size:0.88em; text-decoration:none;">View Project →</a>
+</div>
+</div>
