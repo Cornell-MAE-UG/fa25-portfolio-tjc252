@@ -23,6 +23,7 @@ permalink: /projects/
 </div>
 </div>
 
+
 <div style="flex:1; min-width:260px; border:1px solid #dee2e6; border-radius:6px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.07);">
 <div style="background-color:#3a3f58; color:white; padding:14px 18px;">
 <div style="font-size:0.8em; color:#aab0cc; margin-bottom:4px;">MAE 3270 — Mechanics of Engineering Materials</div>
