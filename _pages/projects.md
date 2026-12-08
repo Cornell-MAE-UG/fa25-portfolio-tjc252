@@ -44,7 +44,7 @@ permalink: /projects/
 <div style="font-size:1.15em; font-weight:bold;">PlaneX: Aircraft Pitch Control</div>
 </div>
 <div style="padding:14px 18px; font-size:0.93em; line-height:1.65; background:white;">
-<img src="/fa25-portfolio-tjc252/assets/images/section1_free_body_diagram.png" alt="PlaneX free-body diagram" style="width:100%; height:220px; object-fit:contain; background:#f7f8fa; border-radius:4px; margin-bottom:10px;">
+<img src="/fa25-portfolio-tjc252/assets/images/planex_thumbnail.png" alt="PlaneX pitch control" style="width:100%; height:220px; object-fit:contain; background:#f7f8fa; border-radius:4px; margin-bottom:10px;">
 <p style="margin:0 0 10px 0;">Modeled an aircraft as a rigid cylinder pitching about its CG, derived its equation of motion, transfer function and state-space model, and designed P, PD and PID elevator controllers to hold pitch attitude through an impulse wind gust. Simulated the response in MATLAB and built an interactive web simulator.</p>
 <p style="margin:0 0 12px 0;"><strong>Tools:</strong> MATLAB · State Space · PID Control · JavaScript</p>
 <a href="/fa25-portfolio-tjc252/projects/2026-PlaneX/" style="display:inline-block; background-color:#3a3f58; color:white; padding:7px 16px; border-radius:4px; font-size:0.88em; text-decoration:none;">View Project →</a>
