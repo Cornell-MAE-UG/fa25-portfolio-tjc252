@@ -235,7 +235,7 @@ $$
 
 The suction is only about **259 Pa** (0.26% of an atmosphere), but that is enough to drive the fuel.
 
-### 5. Fuel Speed into the Throat (my derivation)
+### 5. Fuel Speed into the Throat
 
 <p align="center">
   <img src="/fa25-portfolio-tjc252/assets/images/fmd-trevor-fuel-speed.jpg" alt="Trevor presenting the fuel-speed derivation at the chalkboard" style="max-width:85%; border-radius:6px;">
