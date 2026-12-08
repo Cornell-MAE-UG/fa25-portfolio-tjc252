@@ -10,7 +10,6 @@ permalink: /projects/2026-PlaneX/
 
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js" defer></script>
-<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'; mermaid.initialize({startOnLoad:true, theme:'neutral'});</script>
 
 <div style="background-color:#f7f8fa; border-left:4px solid #3a3f58; padding:14px 18px; border-radius:4px; margin:1.5em 0; font-size:0.97em; line-height:1.7;"><strong>MAE 3260 System Dynamics, Final Group Work.</strong> Topic of interest: autonomous aircraft holding pitch attitude under simple vertical gusts.<br><strong>Interactive simulation:</strong> <a href="https://planex-simulation-impulse.netlify.app/">planex-simulation-impulse.netlify.app</a></div>
 
@@ -186,16 +185,7 @@ $$
 
 or, if $$u = \tau_{control} = \tfrac{L}{2}F_e$$, then $$B = \begin{bmatrix} 0 \\ 1/I \end{bmatrix}$$.
 
-<pre class="mermaid">
-flowchart LR
-    R(["R(s) reference input"]) -->|"+"| S1(("Σ"))
-    S1 -->|"error e"| K["K(s) = L·Kp / 2"]
-    K -->|"U(s)"| S2(("Σ"))
-    D["D(s) = L·J / 2"] -->|"+"| S2
-    S2 -->|"τ (control input)"| G["G(s) = 1 / (I s² + Mq s)"]
-    G --> Y(["y (output)"])
-    Y -->|"−"| S1
-</pre>
+<p align="center"><img src="/fa25-portfolio-tjc252/assets/images/block_diagram_control_input.png" alt="Closed-loop block diagram with control input only" style="width:85%;"></p>
 <p align="center"><em>Figure 2: Closed-loop block diagram with control input only</em></p>
 
 ### With Gust Disturbance
@@ -230,18 +220,7 @@ $$
 
 $$\text{rank}(\mathcal{C}) = 2$$ and $$\det(\mathcal{C}) \neq 0$$, so the system is **fully controllable**.
 
-<pre class="mermaid">
-flowchart LR
-    R(["R(s) reference input"]) -->|"+"| S1(("Σ"))
-    S1 -->|"error e"| Cs["C(s)"]
-    Cs -->|"Fe(s)"| Ne["−L/2"]
-    Ne -->|"τe  +"| S2(("Σ"))
-    Fg(["Fg(s)"]) --> Ng["L/2"]
-    Ng -->|"τg  +"| S2
-    S2 --> G["G(s) = 1 / (I s² + c s)"]
-    G --> Y(["y (output)"])
-    Y -->|"−"| S1
-</pre>
+<p align="center"><img src="/fa25-portfolio-tjc252/assets/images/block_diagram_gust_disturbance.png" alt="Closed-loop block diagram with gust disturbance" style="width:85%;"></p>
 <p align="center"><em>Figure 3: Closed-loop block diagram with gust disturbance</em></p>
 
 ---
