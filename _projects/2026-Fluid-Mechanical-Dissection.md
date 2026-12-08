@@ -66,15 +66,102 @@ This approach is simple, cheap to manufacture and has no moving parts, which is 
 </p>
 <p align="center"><em>MATLAB animation I wrote for the video: wavefronts bunch together and speed up through the throat, then spread out again in the diffuser.</em></p>
 
+<details style="margin:1em 0; border:1px solid #d0d0d0; border-radius:4px; background:#fafafa; padding:8px 12px;">
+<summary style="cursor:pointer;"><strong>MATLAB code:</strong> venturi flow animation (venturi.m)</summary>
+<pre style="background:#f5f5f5; border:1px solid #d0d0d0; border-radius:4px; padding:12px 14px; margin:8px 0 0 0; font-family:Consolas, 'Courier New', monospace; font-size:0.82em; line-height:1.45; overflow-x:auto; max-height:480px; overflow-y:auto; color:#000;"><span style="color:#228B22;">% AI Used to help animate and record video and make code visually appealing</span>
+<span style="color:#228B22;">%</span>
+<span style="color:#228B22;">% Basic venturi flow animation: lines of tracer particles enter on the left,</span>
+<span style="color:#228B22;">% get squeezed through the throat, and bend into arcs because the flow is</span>
+<span style="color:#228B22;">% faster in the middle of the channel than near the walls.</span>
+<span style="color:#228B22;">% Colour = local speed (green slow -&gt; red fast).</span>
+<span style="color:#228B22;">%</span>
+<span style="color:#228B22;">% 2D channel, continuity:  U(x) = Q / (2*h(x))</span>
+<span style="color:#228B22;">% velocity profile:        u = U(x)*(n+1)/n*(1 - |eta|^n),  eta = y/h(x)</span>
+<span style="color:#228B22;">% particles follow streamlines, so each keeps its eta as it moves.</span>
+clear; close all; clc;
+<span style="color:#228B22;">%% settings</span>
+L      = 5;        <span style="color:#228B22;">% channel length</span>
+H      = 1;        <span style="color:#228B22;">% inlet half-height</span>
+xc     = 2.2;      <span style="color:#228B22;">% throat location</span>
+D      = 0.6;      <span style="color:#228B22;">% bump depth -&gt; throat half-height = H - D</span>
+W      = 1.1;      <span style="color:#228B22;">% half-length of the contraction</span>
+Q      = 2;        <span style="color:#228B22;">% flow rate (per unit depth)</span>
+nPer   = 110;       <span style="color:#228B22;">% particles per line</span>
+nBurst = 5;        <span style="color:#228B22;">% lines per burst</span>
+gapIn  = 0.06;     <span style="color:#228B22;">% time between lines in a burst</span>
+gapOut = 0.55;     <span style="color:#228B22;">% time between bursts</span>
+dt     = 0.02;     <span style="color:#228B22;">% time step per frame</span>
+nProf  = 3;        <span style="color:#228B22;">% velocity profile exponent (2 = parabolic, higher = flatter)</span>
+saveVideo = <span style="color:#0000FF;">true</span>; <span style="color:#228B22;">% true -&gt; writes venturi.mp4</span>
+<span style="color:#228B22;">%% geometry</span>
+h = @(x) H - D*(1 + cos(pi*(x - xc)/W))/2 .* (abs(x - xc) &lt; W);   <span style="color:#228B22;">% smooth bump on both walls</span>
+xw = linspace(0, L, 600);
+hw = h(xw);
+<span style="color:#228B22;">%% figure</span>
+fig = figure(<span style="color:#A020F0;">'Color'</span>,<span style="color:#A020F0;">'w'</span>,<span style="color:#A020F0;">'Position'</span>,[100 200 1074 438]);
+ax = axes(<span style="color:#A020F0;">'Parent'</span>,fig,<span style="color:#A020F0;">'Position'</span>,[0.01 0.02 0.98 0.96]); hold(ax,<span style="color:#A020F0;">'on'</span>);
+plot(ax, xw,  hw, <span style="color:#A020F0;">'Color'</span>,[0.35 0.35 0.35], <span style="color:#A020F0;">'LineWidth'</span>,1);
+plot(ax, xw, -hw, <span style="color:#A020F0;">'Color'</span>,[0.35 0.35 0.35], <span style="color:#A020F0;">'LineWidth'</span>,1);
+plot(ax, [0 0 L L], [-H H H -H], <span style="color:#A020F0;">'Color'</span>,[0.35 0.35 0.35]);   <span style="color:#228B22;">% box ends</span>
+axis(ax,<span style="color:#A020F0;">'equal'</span>); axis(ax,<span style="color:#A020F0;">'off'</span>);
+xlim(ax,[0 L]); ylim(ax,[-H H]);
+<span style="color:#228B22;">% green -&gt; yellow -&gt; red</span>
+cmap = [linspace(0.2,1,64)' linspace(0.85,0.9,64)' 0.1*ones(64,1);
+        ones(64,1) linspace(0.9,0.1,64)' 0.05*ones(64,1)];
+colormap(ax, cmap);
+pk   = (nProf+1)/nProf;            <span style="color:#228B22;">% centreline / mean velocity</span>
+Umax = pk*Q/(2*min(hw));          <span style="color:#228B22;">% fastest speed (throat centreline)</span>
+caxis(ax, [0.2 0.9]*Umax);
+hp = scatter(ax, nan, nan, 5, nan, <span style="color:#A020F0;">'filled'</span>);
+<span style="color:#228B22;">%% particles</span>
+px  = [];  eta = [];
+etaLine = linspace(-0.94, 0.94, nPer);
+tNext = 0;  k = 0;  t = 0;
+<span style="color:#0000FF;">if</span> saveVideo
+    vw = VideoWriter(<span style="color:#A020F0;">'venturi.mp4'</span>,<span style="color:#A020F0;">'MPEG-4'</span>); vw.FrameRate = 30; open(vw);
+<span style="color:#0000FF;">end</span>
+<span style="color:#0000FF;">while</span> ishandle(fig)
+    <span style="color:#228B22;">% release a new line of particles</span>
+    <span style="color:#0000FF;">if</span> t &gt;= tNext
+        px  = [px,  zeros(1,nPer)];
+        eta = [eta, etaLine];
+        k = k + 1;
+        <span style="color:#0000FF;">if</span> mod(k, nBurst) == 0, tNext = t + gapOut; <span style="color:#0000FF;">else</span>, tNext = t + gapIn; <span style="color:#0000FF;">end</span>
+    <span style="color:#0000FF;">end</span>
+    <span style="color:#228B22;">% move: u from continuity + parabolic profile</span>
+    hx = h(px);
+    U  = Q ./ (2*hx);
+    u  = pk*U.*(1 - abs(eta).^nProf);
+    px = px + u*dt;
+    <span style="color:#228B22;">% drop particles that left the channel</span>
+    keep = px &lt; L;
+    px = px(keep);  eta = eta(keep);
+    <span style="color:#228B22;">% y follows the streamline; speed includes the vertical component</span>
+    hx  = h(px);
+    py  = eta.*hx;
+    dhdx = (h(px + 1e-3) - h(px - 1e-3))/2e-3;
+    u   = pk*Q./(2*hx).*(1 - abs(eta).^nProf);
+    spd = u.*sqrt(1 + (eta.*dhdx).^2);
+    set(hp, <span style="color:#A020F0;">'XData'</span>,px, <span style="color:#A020F0;">'YData'</span>,py, <span style="color:#A020F0;">'CData'</span>,spd);
+    drawnow;
+    pause(1/60);
+    <span style="color:#0000FF;">if</span> saveVideo, writeVideo(vw, getframe(fig)); <span style="color:#0000FF;">end</span>
+    t = t + dt;
+    <span style="color:#0000FF;">if</span> saveVideo &amp;&amp; t &gt; 6, <span style="color:#0000FF;">break</span>; <span style="color:#0000FF;">end</span>
+<span style="color:#0000FF;">end</span>
+<span style="color:#0000FF;">if</span> saveVideo, close(vw); <span style="color:#0000FF;">end</span></pre>
+</details>
+
 ### Modeling Assumptions and What They Mean
 
-| Assumption | Why it is reasonable here | Where it breaks down |
-|---|---|---|
-| **Incompressible** | Mach number is below 0.3, so the density changes by less than about 5% | Would fail at much higher engine speeds or flow rates |
-| **Inviscid** | At high Reynolds number, inertial forces dominate viscous forces in the core flow | Fails inside the thin boundary layer at the walls, and in the very small fuel jet |
-| **Steady (Reynolds-averaged)** | Turbulent flow fluctuates, but its time-averaged velocity can be treated as steady | Ignores the turbulent fluctuations themselves |
-| **Quasi-steady** | Intake is pulsed (every other revolution), but steady equations are applied using the average flow rate | Loses the peaks and dips within each intake stroke |
-| **Horizontal venturi** | The height change across the carburetor is negligible, so the gravity terms cancel | – |
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Assumption</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Why it is reasonable here</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Where it breaks down</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>Incompressible</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Mach number is below 0.3, so the density changes by less than about 5%</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Would fail at much higher engine speeds or flow rates</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>Inviscid</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;">At high Reynolds number, inertial forces dominate viscous forces in the core flow</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fails inside the thin boundary layer at the walls, and in the very small fuel jet</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>Steady (Reynolds-averaged)</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Turbulent flow fluctuates, but its time-averaged velocity can be treated as steady</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Ignores the turbulent fluctuations themselves</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>Quasi-steady</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Intake is pulsed (every other revolution), but steady equations are applied using the average flow rate</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">Loses the peaks and dips within each intake stroke</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;"><strong>Horizontal venturi</strong></td><td style="border:1px solid #c8ccd4; padding:6px 12px;">The height change across the carburetor is negligible, so the gravity terms cancel</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">–</td></tr>
+</table></div>
 
 These assumptions introduce small errors, but they do not significantly change the pressure difference that the venturi relies on, which is the quantity that controls fueling.
 
@@ -84,15 +171,16 @@ These assumptions introduce small errors, but they do not significantly change t
   <img src="/fa25-portfolio-tjc252/assets/images/fmd-venturi-dimensions.png" alt="Venturi sketch with streamlines and measured dimensions" style="max-width:55%; border-radius:6px;">
 </p>
 
-| Quantity | Value |
-|---|---|
-| Throat diameter $$D^*$$ | 9.64 mm |
-| Exit diameter $$D_{exit}$$ | 12.08 mm |
-| Cylinder bore $$D_{cyl}$$ | 34.86 mm |
-| Cylinder length | 54.43 mm |
-| Fuel injector diameter $$D_{inj}$$ | 0.45 mm |
-| Air density / viscosity | 1.204 kg/m³ / 1.81×10⁻⁵ Pa·s |
-| Fuel density / viscosity | 750 kg/m³ / 5.3×10⁻⁴ Pa·s |
+<div style="overflow-x:auto; margin:1em 0;"><table style="border-collapse:collapse; font-size:0.93em;">
+<tr><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Quantity</th><th style="border:1px solid #c8ccd4; padding:6px 12px; background:#eef0f4; text-align:left;">Value</th></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Throat diameter \(D^*\)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">9.64 mm</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Exit diameter \(D_{exit}\)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">12.08 mm</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Cylinder bore \(D_{cyl}\)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">34.86 mm</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Cylinder length</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">54.43 mm</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fuel injector diameter \(D_{inj}\)</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">0.45 mm</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Air density / viscosity</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">1.204 kg/m³ / 1.81×10⁻⁵ Pa·s</td></tr>
+<tr><td style="border:1px solid #c8ccd4; padding:6px 12px;">Fuel density / viscosity</td><td style="border:1px solid #c8ccd4; padding:6px 12px;">750 kg/m³ / 5.3×10⁻⁴ Pa·s</td></tr>
+</table></div>
 
 We followed two streamlines through the carburetor: **air** from the venturi inlet, through the throat and out the exit, and **fuel** from the float bowl, up the fuel line, and out of the jet at the throat.
 
