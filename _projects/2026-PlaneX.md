@@ -21,6 +21,18 @@ We will study how an autonomous aircraft will hold its pitch attitude when affec
 
 **MAE 3260 concepts used:** transfer functions, P control, ODE modeling for rotation, block diagram and feedback, state space, impulse response as an initial condition, controllability.
 
+
+---
+
+## Students and Roles
+
+| Student | Task/Role |
+|---|---|
+| Eva G | Create block diagram and state space for our model |
+| Ronan Alo | Designing Pitch attitude hold controller and control law, PD and PID on transfer function |
+| Andrew N | Assumptions, ODE, TFs of angle and gust |
+| Trevor Crouse | Assumptions, ODEs governing pitch dynamics with gust input, MATLAB simulation of step and sinusoidal gust responses |
+
 ---
 
 ## 1. Systems and Assumptions
