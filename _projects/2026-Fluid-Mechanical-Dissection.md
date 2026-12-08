@@ -66,7 +66,7 @@ This approach is simple, cheap to manufacture and has no moving parts, which is 
     <source src="/fa25-portfolio-tjc252/assets/images/fmd-venturi-animation.mp4" type="video/mp4">
   </video>
 </p>
-<p align="center"><em>MATLAB animation I wrote for the video: wavefronts bunch together and speed up through the throat, then spread out again in the diffuser.</em></p>
+<p align="center"><em>MATLAB animation : wavefronts bunch together and speed up through the throat, then spread out again in the diffuser.</em></p>
 
 <details style="margin:1em 0; border:1px solid #d0d0d0; border-radius:4px; background:#fafafa; padding:8px 12px;">
 <summary style="cursor:pointer;"><strong>MATLAB code:</strong> venturi flow animation (venturi.m)</summary>
