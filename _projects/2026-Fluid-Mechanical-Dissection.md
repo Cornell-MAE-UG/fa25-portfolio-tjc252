@@ -2,7 +2,7 @@
 layout: project
 title: Fluid-Mechanical Dissection
 description: Venturi carburetor analysis of a Honda 4-stroke string trimmer (Fall 2026)
-image: /assets/images/fmd-thumbnail.png
+image: /assets/images/fmd-venturi-pic-animation.png
 permalink: /projects/2026-Fluid-Mechanical-Dissection/
 ---
 
@@ -62,7 +62,7 @@ A venturi is a tube that narrows to a **throat** and then widens again. Because 
 This approach is simple, cheap to manufacture and has no moving parts, which is why it is used in small engines like this one.
 
 <p align="center">
-  <img src="/fa25-portfolio-tjc252/assets/images/fmd-venturi-animation.gif" alt="MATLAB animation of flow through a venturi nozzle" style="max-width:85%; border-radius:6px;">
+  <img src="/fa25-portfolio-tjc252/assets/images/fmd-venturi-pic-animation.png" alt="MATLAB animation of flow through a venturi nozzle" style="max-width:85%; border-radius:6px;">
 </p>
 <p align="center"><em>MATLAB animation I wrote for the video: wavefronts bunch together and speed up through the throat, then spread out again in the diffuser.</em></p>
 

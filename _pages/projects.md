@@ -30,7 +30,7 @@ permalink: /projects/
 <div style="font-size:1.15em; font-weight:bold;">Fluid-Mechanical Dissection</div>
 </div>
 <div style="padding:14px 18px; font-size:0.93em; line-height:1.65; background:white;">
-<img src="/fa25-portfolio-tjc252/assets/images/fmd-thumbnail.png" alt="Venturi flow animation still" style="width:100%; height:160px; object-fit:cover; border-radius:4px; margin-bottom:10px;">
+<img src="/fa25-portfolio-tjc252/assets/images/fmd-venturi-pic-animation.png" alt="Venturi flow animation" style="width:100%; height:160px; object-fit:contain; background:#ffffff; border-radius:4px; margin-bottom:10px;">
 <p style="margin:0 0 10px 0;">Dissected a Honda four-stroke string trimmer and modeled its carburetor venturi along air and fuel streamlines to predict throat suction, fuel speed and air-fuel ratio, validating each assumption with Mach and Reynolds number checks.</p>
 <p style="margin:0 0 12px 0;"><strong>Tools:</strong> MATLAB · Bernoulli & continuity analysis · Device teardown · Video</p>
 <a href="/fa25-portfolio-tjc252/projects/2026-Fluid-Mechanical-Dissection/" style="display:inline-block; background-color:#3a3f58; color:white; padding:7px 16px; border-radius:4px; font-size:0.88em; text-decoration:none;">View Project →</a>
