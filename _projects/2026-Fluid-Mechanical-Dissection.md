@@ -240,7 +240,7 @@ The suction is only about **259 Pa** (0.26% of an atmosphere), but that is enoug
 <p align="center">
   <img src="/fa25-portfolio-tjc252/assets/images/fmd-trevor-fuel-speed.jpg" alt="Trevor presenting the fuel-speed derivation at the chalkboard" style="max-width:85%; border-radius:6px;">
 </p>
-<p align="center"><em>Presenting the fuel-speed derivation at the chalkboard (burgundy shirt).</em></p>
+<p align="center"><em>Presenting the fuel-speed derivation at the chalkboard.</em></p>
 
 The second streamline starts at the free surface of the fuel in the float bowl and ends at the jet exit in the throat. I made two assumptions:
 
