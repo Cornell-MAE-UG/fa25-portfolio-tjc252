@@ -23,7 +23,7 @@ permalink: /leadership/
 <p style="margin:0;">Lastly, I am the president of a fraternal organization of 60 people handling all related interpersonal, organizational, and structural aspects including managing an elected board of 10 people.</p>
 </div>
 <div style="flex:0 0 240px; max-width:100%;">
-<img src="/fa25-portfolio-tjc252/assets/images/Cornell_Sun_Headshot.jpg" alt="Trevor Crouse headshot" style="width:100%; border-radius:4px; display:block;">
+<img src="/fa25-portfolio-tjc252/assets/images/Cornell%20Sun%20Headshot.jpg" alt="Trevor Crouse headshot" style="width:100%; border-radius:4px; display:block;">
 </div>
 </div>
 </div>
@@ -46,7 +46,7 @@ permalink: /leadership/
 <p style="margin:0 0 20px 0;">Don’t try to estimate me or make assumptions on who I am. You will fail quite miserably if you do so on the surface level. This is because on the outside my authentic self is vastly different to how I present myself. One part of me appears as a fraternity president, another side shows up as a plane geek doing engineering, googling me you’ll find well written articles for the Cornell Sun, and my teammates would describe me as a strange but humorous goaltender.</p>
 <div style="display:flex; flex-wrap:wrap; gap:24px; align-items:center;">
 <div style="flex:0 0 240px; max-width:100%;">
-<img src="/fa25-portfolio-tjc252/assets/images/me_training_with_ball.jpg" alt="Goalie reaction-ball training" style="width:100%; border-radius:4px; display:block;">
+<img src="/fa25-portfolio-tjc252/assets/images/me%20training%20with%20ball.jpg" alt="Goalie reaction-ball training" style="width:100%; border-radius:4px; display:block;">
 </div>
 <div style="flex:1; min-width:280px;">
 <p style="margin:0;">Peeling back the skin in each one of these aspects you will be able to find a set of core values and beliefs that stay constant throughout: you’ll find an extremely attentive person that centers his life around integrity, tradition, bettering himself, and seeing the light at the end of every tunnel. I desire to be inquisitive, and work hard to the point of obsession. ‘The Grind’ of things where I get to use my grit to achieve success while avoiding burn out in order to optimize my energy is exactly what allows me to appear as a burning bulb of passion.</p>
@@ -64,7 +64,7 @@ permalink: /leadership/
 <div style="background:#f7f8fa; border-left:4px solid #3a3f58; border-radius:4px; padding:14px 18px; margin:0 0 20px 0;">I am an achiever. The idea of feeling like a champion fuels a fire within me. This isn’t a feeling of “I won,” rather this is due to knowing my hard work has paid off and the results that prove it cannot be taken away. All my accolades throughout high school and college mean nothing to me without knowing about all the hard work that I put into them. My authentic self yearns to feel this champion feeling, knowing that the hard work I put in today will one day be recognized and that there will be documented evidence of the grind I put towards my goals. That’s priceless.</div>
 <div style="display:flex; flex-wrap:wrap; gap:24px; align-items:center;">
 <div style="flex:0 0 260px; max-width:100%;">
-<img src="/fa25-portfolio-tjc252/assets/images/me_on_montain.jpg" alt="Overlooking the city skyline from a mountain lookout" style="width:100%; border-radius:4px; display:block;">
+<img src="/fa25-portfolio-tjc252/assets/images/me%20on%20montain.jpg" alt="Overlooking the city skyline from a mountain lookout" style="width:100%; border-radius:4px; display:block;">
 </div>
 <div style="flex:1; min-width:280px;">
 <p style="margin:0;">Two of my greatest strengths are my competitiveness and significance as they bring motivation into my life. They drive my mental ability to work towards future results and are a large part of the reason that I am where I stand today. Yet even with how focused I am on myself and who I wish to become, I stay attentive to those in my life. A lot of people in my life call me trustworthy, honest, candid, and dependable. I focus on managing my relationships and my individual set goals in order to stay balanced. Keeping my attention spread across all aspects of my life allows me to be the best version of myself.</p>
@@ -79,7 +79,7 @@ permalink: /leadership/
 </div>
 <div style="padding:20px 22px; background:white; line-height:1.7;">
 <p style="margin:0 0 20px 0;">There is not a single archetype that my authentic self falls into, I am adaptable. I have a multitude of characteristics that change so that I am constantly easy going and approachable which may look different depending on my environment. The thing that stays constant are my core values and my intentions on how I want to make those around me feel. I choose to change such that others can depend on me and know they will receive honest and respectful feedback and advice.</p>
-<img src="/fa25-portfolio-tjc252/assets/images/me_giving_speech.jpg" alt="Giving a speech at a formal event" style="width:100%; max-height:520px; object-fit:contain; background:#f7f8fa; border-radius:4px; display:block; margin-bottom:20px;">
+<img src="/fa25-portfolio-tjc252/assets/images/me%20giving%20speech.jpg" alt="Giving a speech at a formal event" style="width:100%; max-height:520px; object-fit:contain; background:#f7f8fa; border-radius:4px; display:block; margin-bottom:20px;">
 <p style="margin:0;">I lead with an optimistic mindset, focusing on the success and champion feeling that I seek. I work with such grit that it bleeds into those around me, and the motivation that is within me to reach my goals combined with my values of integrity makes me someone that leads with intention yet compassion.</p>
 </div>
 </div>
@@ -91,7 +91,7 @@ permalink: /leadership/
 <div style="padding:20px 22px; background:white; line-height:1.7;">
 <p style="margin:0 0 14px 0;">I used to always see leadership in an extremely hierarchical manner. Person X has person Y that is their boss and above is person Z who is the top leader within the organization. However what this fails to develop is that no one leader contains every skill perfectly. Great leaders always have weaknesses, but are very good at playing to their strengths.</p>
 <p style="margin:0 0 20px 0;">As a part of my Quest Team Group: Good Will Hunting, I am exploring the scenario where there are three leaders, all working together towards the same common goal we have. It feels like every day we have worked on this progress I’ve learned something new about leadership. I was hesitant at the beginning, doing a shared leadership project. I was fearful of constant clashing or potentially my partners — Sam and Nick — joining forces against me and isolating me. This may have just been an assumption I had wrongfully made, but assumptions nearly always create an instantaneous roadblock toward progress.</p>
-<img src="/fa25-portfolio-tjc252/assets/images/gwh_map.jpg" alt="Good Will Hunting quest team" style="width:100%; max-height:520px; object-fit:contain; background:#f7f8fa; border-radius:4px; display:block; margin-bottom:20px;">
+<img src="/fa25-portfolio-tjc252/assets/images/gwh%20map.jpg" alt="Good Will Hunting quest team" style="width:100%; max-height:520px; object-fit:contain; background:#f7f8fa; border-radius:4px; display:block; margin-bottom:20px;">
 <p style="margin:0 0 20px 0;">Leadership is hard. Nobody said it wouldn’t be, so it takes effort to work together and towards our common goal. Finding time, resources, and energy are all things as engineering students struggle to get. However, understanding that it just takes one of us to pick each other up has been a major success criteria for our team. Holding one another accountable, helping each other when someone is behind due to their workload, and using respectful communication helps ensure success in our team.</p>
 <div style="background:#f7f8fa; border-left:4px solid #3a3f58; border-radius:4px; padding:14px 18px; font-weight:bold;">I cannot wait to see what the winter and next semester has in store for us.</div>
 </div>
