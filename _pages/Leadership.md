@@ -78,7 +78,8 @@ permalink: /leadership/
 <div style="font-size:1.2em; font-weight:bold;">Leadership Style</div>
 </div>
 <div style="padding:20px 22px; background:white; line-height:1.7;">
-<p style="margin:0 0 20px 0;">There is not a single archetype that my authentic self falls into, I am adaptable. I have a multitude of characteristics that change so that I am constantly easy going and approachable which may look different depending on my environment. The thing that stays constant are my core values and my intentions on how I want to make those around me feel. I choose to change such that others can depend on me and know they will receive honest and respectful feedback and advice.</p>
+<p style="margin:0 0 14px 0;">There is not a single archetype that my authentic self falls into, I am adaptable. I have a multitude of characteristics that change so that I am constantly easy going and approachable which may look different depending on my environment. The thing that stays constant are my core values and my intentions on how I want to make those around me feel. I choose to change such that others can depend on me and know they will receive honest and respectful feedback and advice.</p>
+<p style="margin:0 0 20px 0;">I’ve been told by those around me that my leadership style is ‘Charm.’ When people first started to tell me this I was honestly shocked. It took me some time to actually understand what they meant by this: I may not be bouncing off the walls and looking joyful 24/7, but I make myself approachable and have curiosity anytime anyone has something to say to me. I am seen as easy going, and someone that is free from judgement and quick to forgiveness.</p>
 <img src="/fa25-portfolio-tjc252/assets/images/me%20giving%20speech.jpg" alt="Giving a speech at a formal event" style="width:100%; max-height:520px; object-fit:contain; background:#f7f8fa; border-radius:4px; display:block; margin-bottom:20px;">
 <p style="margin:0;">I lead with an optimistic mindset, focusing on the success and champion feeling that I seek. I work with such grit that it bleeds into those around me, and the motivation that is within me to reach my goals combined with my values of integrity makes me someone that leads with intention yet compassion.</p>
 </div>
@@ -86,6 +87,18 @@ permalink: /leadership/
 <div style="border:1px solid #dee2e6; border-radius:6px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.07); margin-bottom:28px;">
 <div style="background-color:#3a3f58; color:white; padding:14px 22px;">
 <div style="font-size:0.8em; color:#aab0cc; margin-bottom:4px;">06</div>
+<div style="font-size:1.2em; font-weight:bold;">Purpose</div>
+</div>
+<div style="padding:20px 22px; background:white; line-height:1.7;">
+<div style="background:#f7f8fa; border-left:4px solid #3a3f58; border-radius:4px; padding:14px 18px; margin:0 0 14px 0;">My purpose in life is to be a father figure. Seen most evidently within my core value of tradition, raising a family one day is extremely important to me. Furthermore, being a father figure within my community is what is truly in my heart.</div>
+<p style="margin:0 0 14px 0;">In the current age of declining birth rates and more people choosing not to bring children into this ‘cruel world,’ I have the belief that the best way of making a difference to the next generation is to be someone that helps create it.</p>
+<p style="margin:0 0 14px 0;">Coaching youth hockey teams, having neighbourhood barbeques, and volunteering time towards youth organizations are all ways that I envision myself influencing the next generation.</p>
+<p style="margin:0;">Personally speaking, I have had so many strong male role models in my life who have shaped the man I am today. Their ability to influence, share wisdom, keep curiosity, and care for others are all skills that I try to improve in myself each and every day.</p>
+</div>
+</div>
+<div style="border:1px solid #dee2e6; border-radius:6px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.07); margin-bottom:28px;">
+<div style="background-color:#3a3f58; color:white; padding:14px 22px;">
+<div style="font-size:0.8em; color:#aab0cc; margin-bottom:4px;">07</div>
 <div style="font-size:1.2em; font-weight:bold;">Leading A Part Of Good Will Hunting Group</div>
 </div>
 <div style="padding:20px 22px; background:white; line-height:1.7;">
